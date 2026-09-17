@@ -1,0 +1,43 @@
+{
+  "name": "k451m-skills",
+  "owner": {
+    "name": "K451m",
+    "url": "https://github.com/K451m"
+  },
+  "description": "Production-tested Agent Skills for AI-assisted engineering: 7-line module headers that cut token use by ~80%, and strict natural-writing guardrails.",
+  "version": "1.0.0",
+  "metadata": {
+    "description": "K451m's Agent Skills",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "file-headers",
+      "displayName": "Module Headers",
+      "description": "7-line AI-readable module headers (DOMAIN, PURPOSE, PUBLIC, EMITS, DEPENDS, INVARIANTS, SKILLS) with a CI validator and a prefill script. From the whitepaper 'How I Cut AI Coding Token Consumption by 80%'.",
+      "version": "2.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/file-headers"],
+      "homepage": "https://github.com/K451m/K451msSkills/tree/main/skills/file-headers",
+      "repository": "https://github.com/K451m/K451msSkills",
+      "license": "MIT",
+      "keywords": ["module-headers", "ai-native", "token-efficiency", "architecture", "codebase-hygiene", "fastapi", "typescript"],
+      "category": "development"
+    },
+    {
+      "name": "natural-writing-guardrails",
+      "displayName": "Natural Writing Guardrails",
+      "description": "Strict style guardrails that remove recurring AI-writing patterns from emails, docs, posts, reports and rewrites without inventing facts or faking imperfection.",
+      "version": "1.1.0",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/natural-writing-guardrails"],
+      "homepage": "https://github.com/K451m/K451msSkills/tree/main/skills/natural-writing-guardrails",
+      "repository": "https://github.com/K451m/K451msSkills",
+      "license": "MIT",
+      "keywords": ["writing", "style", "prose", "editing", "ai-writing-patterns"],
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Agent Skills spec and repo layout
+        run: python scripts/validate_skills.py
+
+      - name: Module headers on bundled scripts
+        run: |
+          python skills/file-headers/scripts/validate_headers.py \
+            skills/file-headers/scripts scripts \
+            --domains tooling --skills-dir skills
+
+      - name: Header validator self-test
+        run: |
+          mkdir -p /tmp/fx/app/domains/orders
+          cat > /tmp/fx/app/domains/orders/service.py <<'EOF'
+          """[domains/orders/service.py]
+          DOMAIN:     orders
+          PURPOSE:    Cart lifecycle and order placement.
+          PUBLIC:     create_cart, place_order
+          EMITS:      order.placed
+          DEPENDS:    shared.event_emitter
+          INVARIANTS: tenant-scoped; place_order idempotent on request_id.
+          SKILLS:     file-headers
+          """
+          EOF
+          for i in $(seq 1 30); do echo "def f$i():" >> /tmp/fx/app/domains/orders/service.py; echo "    return $i" >> /tmp/fx/app/domains/orders/service.py; done
+          python skills/file-headers/scripts/validate_headers.py /tmp/fx/app --domains orders --skills-dir skills
+          python skills/file-headers/scripts/prefill_headers.py /tmp/fx/app | grep -q "kept 1 hand-tightened"
+
+      - name: Claude Code plugin manifest
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate . --strict

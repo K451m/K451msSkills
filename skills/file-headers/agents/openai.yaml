@@ -1,0 +1,7 @@
+interface:
+  display_name: "Module Headers"
+  short_description: "7-line AI-readable manifests at the top of every non-trivial file"
+  default_prompt: "Add or update the module header of the file I am working on, following the file-headers skill."
+
+policy:
+  allow_implicit_invocation: true

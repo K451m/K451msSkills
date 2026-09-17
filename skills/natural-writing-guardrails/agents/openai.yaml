@@ -1,0 +1,7 @@
+interface:
+  display_name: "Natural Writing Guardrails"
+  short_description: "Strictly reduce generic AI-style writing patterns in prose"
+  default_prompt: "Rewrite or draft the following text under the natural-writing-guardrails rules, preserving every fact."
+
+policy:
+  allow_implicit_invocation: true
