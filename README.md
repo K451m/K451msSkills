@@ -6,7 +6,7 @@
 Drop-in for Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI and every other tool that reads `SKILL.md`.
 
 [![Agent Skills spec](https://img.shields.io/badge/Agent%20Skills-spec%20compliant-2ea44f)](https://agentskills.io/specification)
-[![Skills](https://img.shields.io/badge/skills-2-blue)](#the-skills)
+[![Skills](https://img.shields.io/badge/skills-3-blue)](#the-skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![Validate skills](https://github.com/K451m/K451msSkills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/K451m/K451msSkills/actions/workflows/validate-skills.yml)
 
@@ -36,6 +36,7 @@ Pick your tool. Full instructions for nine tools, including manual paths and tro
 /plugin marketplace add K451m/K451msSkills
 /plugin install file-headers@k451m-skills
 /plugin install natural-writing-guardrails@k451m-skills
+/plugin install security-audit@k451m-skills
 ```
 </td></tr>
 <tr><td><b>OpenAI Codex</b></td><td>
@@ -44,7 +45,7 @@ Pick your tool. Full instructions for nine tools, including manual paths and tro
 git clone https://github.com/K451m/K451msSkills ~/.agents/k451m-skills
 ln -s ~/.agents/k451m-skills/skills/* ~/.agents/skills/
 ```
-Then `$file-headers` or `$natural-writing-guardrails` in the prompt.
+Then `$file-headers`, `$natural-writing-guardrails` or `$security-audit` in the prompt.
 </td></tr>
 <tr><td><b>Cursor</b></td><td>
 
@@ -57,6 +58,7 @@ npx skills add K451m/K451msSkills -a cursor -g
 ```bash
 gh skill install K451m/K451msSkills file-headers
 gh skill install K451m/K451msSkills natural-writing-guardrails
+gh skill install K451m/K451msSkills security-audit
 ```
 </td></tr>
 <tr><td><b>Gemini CLI</b></td><td>
@@ -64,6 +66,7 @@ gh skill install K451m/K451msSkills natural-writing-guardrails
 ```bash
 gemini skills install https://github.com/K451m/K451msSkills --path skills/file-headers
 gemini skills install https://github.com/K451m/K451msSkills --path skills/natural-writing-guardrails
+gemini skills install https://github.com/K451m/K451msSkills --path skills/security-audit
 ```
 </td></tr>
 <tr><td><b>Any tool</b> (Windsurf, OpenCode, Cline, Antigravity, ...)</td><td>
@@ -82,6 +85,7 @@ No package manager? Clone the repo and copy or symlink `skills/<name>` into your
 |---|---|---|
 | [**file-headers**](skills/file-headers/SKILL.md) | A 7-line structured header at the top of every non-trivial file (`DOMAIN`, `PURPOSE`, `PUBLIC`, `EMITS`, `DEPENDS`, `INVARIANTS`, `SKILLS`) so the agent triages from 7 lines instead of 600. Ships with a CI validator and a prefill script that drafts headers from imports, exports and event calls. | Backend and frontend codebases where agents do most of the editing. Python and TypeScript first-class; any language with block comments works. |
 | [**natural-writing-guardrails**](skills/natural-writing-guardrails/SKILL.md) | Strict rules that remove recurring AI-writing patterns (inflated significance, vague attribution, forced triplets, chatbot filler, decorative formatting) while preserving every fact. Includes a portable system prompt for tools without skill support. | Emails, documentation, reports, posts, summaries, and reviewing text for AI-style signals. |
+| [**security-audit**](skills/security-audit/SKILL.md) | A 200-check security audit that asks you for six settings (mode, scope, exclusions, test target, priorities, previous report) and starts once you submit them. Writes `SECURITY_AUDIT_REPORT.md` with evidence and a status for every check. | Web applications and multi-tenant SaaS you are authorized to test. Includes specific checks for FastAPI, Next.js, MSSQL, PostgreSQL, Docker and Kubernetes. |
 
 ### file-headers in one picture
 
@@ -121,6 +125,21 @@ After:
 
 Nothing invented, nothing inflated, and the rules are applied silently.
 
+### security-audit in one picture
+
+The skill asks about each setting, shows the result for review, and waits for you to submit it. These are the defaults:
+
+```text
+MODE = assess
+SCOPE = full
+EXCLUSIONS = none
+TEST_TARGET = local
+PRIORITIES = auto
+PREVIOUS_REPORT = none
+```
+
+In `assess` mode it changes no application code, configuration or infrastructure. All options are described in [settings.md](skills/security-audit/references/settings.md).
+
 ## The theory: cutting AI token consumption by 80%
 
 Module headers are one of four pillars described in the whitepaper **How I Cut AI Coding Token Consumption by 80%** (May 2026). The others are domain modules with import-linter enforced façades, slice-by-default testing with one pytest marker per domain, and a strict diet for always-loaded context files.
@@ -154,10 +173,14 @@ K451msSkills/
 │   │   ├── agents/openai.yaml         # Codex / ChatGPT metadata
 │   │   ├── references/                # worked examples + condensed whitepaper
 │   │   └── scripts/                   # validate_headers.py, prefill_headers.py
-│   └── natural-writing-guardrails/
-│       ├── SKILL.md
+│   ├── natural-writing-guardrails/
+│   │   ├── SKILL.md
+│   │   ├── agents/openai.yaml
+│   │   └── references/portable-prompt.md
+│   └── security-audit/
+│       ├── SKILL.md                   # settings questions and workflow
 │       ├── agents/openai.yaml
-│       └── references/portable-prompt.md
+│       └── references/                # dialog texts, settings, workflow, checklist, report format, sources
 ├── docs/
 │   ├── INSTALL.md                     # per-tool installation guide
 │   └── whitepapers/                   # the two PDFs

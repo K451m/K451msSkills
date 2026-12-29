@@ -4,7 +4,7 @@
     "name": "K451m",
     "url": "https://github.com/K451m"
   },
-  "description": "Production-tested Agent Skills for AI-assisted engineering: 7-line module headers that cut token use by ~80%, and strict natural-writing guardrails.",
+  "description": "Production-tested Agent Skills for AI-assisted engineering: 7-line module headers that cut token use by ~80%, strict natural-writing guardrails, and a 200-check security audit.",
   "version": "1.0.0",
   "metadata": {
     "description": "K451m's Agent Skills",
@@ -38,6 +38,20 @@
       "license": "MIT",
       "keywords": ["writing", "style", "prose", "editing", "ai-writing-patterns"],
       "category": "productivity"
+    },
+    {
+      "name": "security-audit",
+      "displayName": "Security Audit",
+      "description": "Security audit of an authorized project against 200 checks. Asks for mode, scope, exclusions, test target, priorities and previous report before it starts, then writes SECURITY_AUDIT_REPORT.md.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/security-audit"],
+      "homepage": "https://github.com/K451m/K451msSkills/tree/main/skills/security-audit",
+      "repository": "https://github.com/K451m/K451msSkills",
+      "license": "MIT",
+      "keywords": ["security", "audit", "owasp", "multi-tenant", "supply-chain", "fastapi", "nextjs"],
+      "category": "security"
     }
   ]
 }
