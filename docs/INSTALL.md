@@ -6,6 +6,7 @@ Skill names:
 
 - `file-headers`
 - `natural-writing-guardrails`
+- `security-audit`
 
 Repository: `https://github.com/K451m/K451msSkills`
 
@@ -40,9 +41,10 @@ Inside a Claude Code session:
 /plugin marketplace add K451m/K451msSkills
 /plugin install file-headers@k451m-skills
 /plugin install natural-writing-guardrails@k451m-skills
+/plugin install security-audit@k451m-skills
 ```
 
-Restart the session or run `/reload-plugins`. The skills appear as `/file-headers` and `/natural-writing-guardrails`, and Claude also loads them automatically when the description matches the task.
+Restart the session or run `/reload-plugins`. The skills appear as `/file-headers`, `/natural-writing-guardrails` and `/security-audit`, and Claude also loads them automatically when the description matches the task.
 
 Update later with:
 
@@ -58,6 +60,7 @@ git clone https://github.com/K451m/K451msSkills ~/.claude/k451m-skills
 mkdir -p ~/.claude/skills
 ln -s ~/.claude/k451m-skills/skills/file-headers ~/.claude/skills/file-headers
 ln -s ~/.claude/k451m-skills/skills/natural-writing-guardrails ~/.claude/skills/natural-writing-guardrails
+ln -s ~/.claude/k451m-skills/skills/security-audit ~/.claude/skills/security-audit
 ```
 
 Windows (PowerShell, run as a user who may create symlinks, or copy instead of linking):
@@ -95,6 +98,7 @@ git clone https://github.com/K451m/K451msSkills ~/.agents/k451m-skills
 mkdir -p ~/.agents/skills
 ln -s ~/.agents/k451m-skills/skills/file-headers ~/.agents/skills/file-headers
 ln -s ~/.agents/k451m-skills/skills/natural-writing-guardrails ~/.agents/skills/natural-writing-guardrails
+ln -s ~/.agents/k451m-skills/skills/security-audit ~/.agents/skills/security-audit
 ```
 
 ### Per-repository install
@@ -106,7 +110,7 @@ cp -r /path/to/K451msSkills/skills/file-headers .agents/skills/
 
 ### Using the skills
 
-- Type `$file-headers` or `$natural-writing-guardrails` in the Codex CLI or IDE extension to invoke explicitly.
+- Type `$file-headers`, `$natural-writing-guardrails` or `$security-audit` in the Codex CLI or IDE extension to invoke explicitly.
 - Run `/skills` to open the picker.
 - Implicit invocation is on: Codex picks the skill when your request matches the description.
 - In ChatGPT (with Codex skills enabled) use `@file-headers`.
@@ -133,9 +137,10 @@ git clone https://github.com/K451m/K451msSkills ~/.cursor/k451m-skills
 mkdir -p ~/.cursor/skills
 ln -s ~/.cursor/k451m-skills/skills/file-headers ~/.cursor/skills/file-headers
 ln -s ~/.cursor/k451m-skills/skills/natural-writing-guardrails ~/.cursor/skills/natural-writing-guardrails
+ln -s ~/.cursor/k451m-skills/skills/security-audit ~/.cursor/skills/security-audit
 ```
 
-Open *Cursor Settings > Rules & Skills* to confirm both appear. The agent selects a skill when the description matches; you can also ask for it by name.
+Open *Cursor Settings > Rules & Skills* to confirm they appear. The agent selects a skill when the description matches; you can also ask for it by name.
 
 ---
 
@@ -148,6 +153,7 @@ Copilot skills work in the Copilot CLI, VS Code agent mode, the Copilot coding a
 ```bash
 gh skill install K451m/K451msSkills file-headers
 gh skill install K451m/K451msSkills natural-writing-guardrails
+gh skill install K451m/K451msSkills security-audit
 ```
 
 Add `--scope user` for a personal install, `--agent copilot` to target a specific agent, and `--pin <tag>` to pin a version. `gh skill install K451m/K451msSkills --all` installs everything.
@@ -173,6 +179,7 @@ Gemini CLI discovers skills in `~/.gemini/skills/`, `~/.agents/skills/` (user) a
 ```bash
 gemini skills install https://github.com/K451m/K451msSkills --path skills/file-headers
 gemini skills install https://github.com/K451m/K451msSkills --path skills/natural-writing-guardrails
+gemini skills install https://github.com/K451m/K451msSkills --path skills/security-audit
 ```
 
 Add `--scope workspace` to install into the current project instead of your user profile. If your Gemini CLI version does not accept `--path`, clone the repo and use `gemini skills link ./K451msSkills/skills/file-headers`.
@@ -236,7 +243,7 @@ The [skills CLI](https://skills.sh) knows the skill directory of more than twent
 # list what the repo offers
 npx skills add K451m/K451msSkills --list
 
-# install both skills for every detected agent, globally
+# install all skills for every detected agent, globally
 npx skills add K451m/K451msSkills --all -g
 
 # install one skill for two agents

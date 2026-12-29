@@ -1,0 +1,7 @@
+interface:
+  display_name: "Security Audit"
+  short_description: "200-check security audit with settings you choose before it starts"
+  default_prompt: "Run a security audit of this project following the security-audit skill. Ask me for each setting first."
+
+policy:
+  allow_implicit_invocation: true
