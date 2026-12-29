@@ -47,6 +47,7 @@ Choose the least disruptive method that can establish each result. For each appl
 - Match tests to the stack. Cover unit and integration behavior, authentication, authorization, tenant isolation, input validation, API limits, uploads, dependencies, source analysis, configuration and container images where applicable.
 - Choose suitable tools such as Bandit, pip-audit, Semgrep, Gitleaks, npm audit or an equivalent, Trivy, Checkov, pytest and Playwright. Record tool versions, scope, relevant exclusions, advisory dates where available and sanitized results. Distinguish tool failures from findings.
 - For each protected action, pair a permitted case with one that should be denied. Check the response and the resulting state, including records, files, queued tasks and external effects. A denial response alone cannot establish that nothing changed.
+- A setting that is absent from the code is not proof that the protection is off. Before reporting a missing setting, find the driver, framework or server version that is actually installed and look up its default in that version's documentation. Cite both. For example, Microsoft ODBC Driver 18 for SQL Server encrypts connections by default, while Driver 17 generally does not. If the version or default cannot be established, use **Needs Verification**.
 - Compare the behavior with the intended policy. If a business rule is unclear, document the specific decision the owner needs to make. If a test cannot run, record the reason and the smallest safe verification step that remains.
 
 ### D. Mandatory multi-tenant tests

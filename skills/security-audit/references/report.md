@@ -46,4 +46,6 @@ Confirm the report covers each of these original requirements.
 - **Additional Checks Added:** Any extra checkpoints created under Section 6 based on what else was found in the project
 - **Open Manual To-Dos:** Actions requiring manual intervention (e.g., rotating leaked keys, updating reverse proxy/hosting settings, or adjusting environment variables in production)
 
+Then check whether Git could pick up the report. Run `git check-ignore -q SECURITY_AUDIT_REPORT.md` and `git ls-files SECURITY_AUDIT_REPORT.md` with the report's actual path. If the report is not ignored, or is already tracked, say so in the closing message and warn that `git add .` or the next commit could publish open weaknesses. Offer to add the path to `.gitignore`, or to `.git/info/exclude` to keep the change local. Do not edit either file without the user's agreement, in any mode. An ignore rule has no effect on a tracked file, so in that case also say that it must be removed from the index and that earlier versions stay in the history. Skip this check if the project is not a Git repository.
+
 **Never report the project as fully secure simply because automated tests pass.**

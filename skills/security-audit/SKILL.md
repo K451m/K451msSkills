@@ -4,7 +4,7 @@ description: Use when the user asks for a security audit, a full security assess
 license: MIT
 metadata:
   author: K451m
-  version: "1.0"
+  version: "1.1"
   source: https://github.com/K451m/K451msSkills
 ---
 
@@ -20,7 +20,7 @@ The user chooses six run settings first. The audit starts only after they submit
 2. Read `references/settings.md` for the exact meaning of the submitted values.
 3. Read `references/workflow.md` and follow sections A to F: discovery, safety rules, remediation rules, testing, tenant tests, classification.
 4. Read `references/checklist.md` in full. Work through checks 1 to 200 and add project-specific checks as `P-001`, `P-002` and so on. Apply the interpretation notes at the end of that file.
-5. Read `references/report.md` and write the report in that format, with the submitted settings recorded in it.
+5. Read `references/report.md` and write the report in that format, with the submitted settings recorded in it. Finish with the Git check described there and warn the user if the report is not ignored.
 
 Consult `references/sources.md` when a control needs interpreting or a standard needs citing.
 
@@ -129,6 +129,8 @@ The user submits and the audit begins. The report still has all 200 rows. Server
 | Dropping rows for checks outside the scope | Keep all 200 rows and mark them **Needs Verification**. |
 | Marking a check **Protected** because no problem was found | Cite the evidence that supports the control, or use **Needs Verification**. |
 | Editing code in `assess` mode because a check is phrased as a fix | Propose the change in the report only. |
+| Reporting a protection as missing because the code does not set it | Check the default of the installed version first. |
+| Leaving the report where `git add .` would include it | Warn the user in the closing message and offer an ignore rule. |
 | Printing a discovered secret, or trying whether it works | Give its location, the affected service and the containment step. |
 
 ## Not for

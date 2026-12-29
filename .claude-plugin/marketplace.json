@@ -43,7 +43,7 @@
       "name": "security-audit",
       "displayName": "Security Audit",
       "description": "Security audit of an authorized project against 200 checks. Asks for mode, scope, exclusions, test target, priorities and previous report before it starts, then writes SECURITY_AUDIT_REPORT.md.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "./",
       "strict": false,
       "skills": ["./skills/security-audit"],
